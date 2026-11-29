@@ -166,7 +166,7 @@ const experience = ref([
   {
     department: 'HL7 FHIR RoadSafety Connectathon - Knowledge Management and Information Technology Service',
     period: 'November 2025',
-    url: 'https://web.facebook.com/UPManilaOfficial/posts/pfbid02sbcA631Pffrpy14Qk7Jh1KWKJPFxfhNY2G8bi8rUMMZEXW4FB6ESk37NyTLUGCrCl',
+    url: 'https://www.upm.edu.ph/cpt_news/connectathon-national-telehealth-center-concerned-sectors-convene-to-create-road-safety-data-systems/',
     photos: [
         {
             url: 'https://i.ibb.co/m5rFXz4Z/1.jpg',

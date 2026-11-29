@@ -1,6 +1,7 @@
 <template>
-  <component :is="tag" :class="customClass">
-    <span>{{ displayText }}</span><span v-if="showCursor" class="typewriter-cursor">|</span>
+  <component :is="tag" :class="[customClass, 'typewriter']" :aria-label="reservedText">
+    <span class="typewriter-reservation" aria-hidden="true">{{ reservedText }}|</span>
+    <span class="typewriter-content" aria-hidden="true">{{ displayText }}<span class="typewriter-cursor" :class="{ 'typewriter-cursor--hidden': !showCursor }">|</span></span>
   </component>
 </template>
 
@@ -37,8 +38,9 @@ const props = defineProps({
 const customClass = computed(() => props.class)
 const displayText = ref('')
 const showCursor = ref(true)
+const textIndex = ref(0)
+const reservedText = computed(() => props.texts[textIndex.value] ?? '')
 
-let textIndex = 0
 let charIndex = 0
 let typing = true
 let interval = null
@@ -52,7 +54,7 @@ function startTyping() {
 
 function typeChar() {
   if (!typing) return
-  const currentText = props.texts[textIndex]
+  const currentText = props.texts[textIndex.value]
   if (charIndex < currentText.length) {
     displayText.value += currentText[charIndex]
     charIndex++
@@ -61,8 +63,8 @@ function typeChar() {
     setTimeout(() => {
       if (props.texts.length > 1 && props.repeat) {
         eraseChar()
-      } else if (textIndex < props.texts.length - 1) {
-        textIndex++
+      } else if (textIndex.value < props.texts.length - 1) {
+        textIndex.value++
         startTyping()
       }
     }, props.pause)
@@ -76,7 +78,7 @@ function eraseChar() {
     charIndex--
     interval = setTimeout(eraseChar, props.typingSpeed / 2)
   } else {
-    textIndex = (textIndex + 1) % props.texts.length
+    textIndex.value = (textIndex.value + 1) % props.texts.length
     setTimeout(startTyping, 300)
   }
 }
@@ -90,16 +92,29 @@ onMounted(() => {
 })
 
 watch(() => props.texts, () => {
-  textIndex = 0
+  textIndex.value = 0
   startTyping()
 })
 </script>
 
 <style scoped>
+.typewriter {
+  display: grid;
+}
+.typewriter-reservation,
+.typewriter-content {
+  grid-area: 1 / 1;
+}
+.typewriter-reservation {
+  visibility: hidden;
+}
 .typewriter-cursor {
   display: inline-block;
   width: 1ch;
   animation: blink 1s steps(1) infinite;
+}
+.typewriter-cursor--hidden {
+  visibility: hidden;
 }
 @keyframes blink {
   0%, 100% { opacity: 1; }
