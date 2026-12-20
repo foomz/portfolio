@@ -149,7 +149,7 @@
                     </svg>
                   </a>
                 </div>
-                <p v-if="project.link" class="text-xs text-gray-500 dark:text-gray-400 mt-3">*Demo/test live at Railway Cloud backend may be deprecated</p>
+                <p v-if="project.linkNote" class="text-xs text-gray-500 dark:text-gray-400 mt-3">{{ project.linkNote }}</p>
               </div>
             </div>
           </div>
@@ -253,7 +253,7 @@ const featuredProjects = ref([
     icon: '🏥',
     description: 'Developed the ZBB Dashboard with a user-friendly responsive design that helps the Department of Health monitor and present the results of the Zero Balance Billing program. It shows hospital participation, patients served, healthcare costs, funding sources, common illnesses, and other useful information through charts and summary cards. Visitors can filter the information, generate PDF reports, and submit patient testimonials, while authorized staff can access protected information and administrators can manage users and approve testimonials.',
     technologies: ['Laravel 13', 'PHP 8.3+', 'React 19', 'TypeScript', 'Inertia.js', 'Google OAuth', 'Google Cloud BigQuery', 'Tailwind CSS', 'Vite', 'Laravel Fortify', 'DomPDF', 'Spatie Laravel Permission', 'Axios', 'Recharts'],
-    link: null
+    link: 'https://zbb.doh.gov.ph/'
   },
   {
     title: 'FastAPI-based Face Recognition',
@@ -277,7 +277,8 @@ const featuredProjects = ref([
     icon: '🤖',
     description: 'Built an AI-powered chatbot application for Manila Central University using Next.js frontend and Express.js backend, integrated with Google Gemini API. Features real-time chat interface, typewriter animations, MCU-specific knowledge base, responsive design with Tailwind CSS, and backend production deployment on Railway with cross-origin support while the frontend is hosted on Vercel.',
     technologies: ['Next.js', 'React', 'TypeScript', 'Express.js', 'Node.js', 'Google Gemini API', 'Tailwind CSS', 'Axios', 'CORS', 'Railway', 'Vercel'],
-    link: 'https://mcu-ai-chatbot.vercel.app/'
+    link: 'https://mcu-ai-chatbot.vercel.app/',
+    linkNote: '*Demo/test live at Railway Cloud backend may be deprecated'
   },
   {
     title: 'Advanced Biometric Identification System',
